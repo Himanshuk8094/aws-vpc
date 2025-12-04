@@ -1,0 +1,44 @@
+
+ Brief explanation
+ Screenshots list
+ GitHub README (optional if you want)
+ Architecture explanation
+Here is the full write-up you can directly submit:
+ 1. BRIEF EXPLANATION OF VPC & SUBNET DESIGN
+
+I designed a custom VPC named Himanshu_Kushwaha_VPC with an IPv4 CIDR block of 10.0.0.0/16, which provides a large address space for subnetting. Inside this VPC, I created four subnets: two public and two private.
+
+The public subnets (10.0.1.0/24 and 10.0.2.0/24) were created in different Availability Zones and configured with auto-assign public IPv4 addresses. These subnets were associated with a Public Route Table that contains a default route (0.0.0.0/0) pointing to the Internet Gateway (IGW), enabling inbound and outbound internet access for resources deployed in these subnets.
+The private subnets (10.0.3.0/24 and 10.0.4.0/24) were also created in separate AZs but without public IP assignment. A NAT Gateway (Himanshu_Kushwaha_NATGW) was created inside Public Subnet 1 and associated with an Elastic IP. A separate Private Route Table was configured with a default route (0.0.0.0/0) pointing to the NAT Gateway. This setup allows instances in private subnets to reach the internet for updates and downloads while remaining inaccessible from external networks.
+This architecture provides a secure, scalable, and highly available VPC network design following AWS best practices.
+ 2. LIST OF REQUIRED SCREENSHOTS
+
+You must capture and submit the following screenshots:
+a) VPC
+Show the page listing your VPC
+Highlight Himanshu_Kushwaha_VPC
+b) Subnets
+Show list with:
+Himanshu_Kushwaha_Public1
+Himanshu_Kushwaha_Public2
+Himanshu_Kushwaha_Private1
+Himanshu_Kushwaha_Private2
+c) Route Tables
+Public Route Table (Himanshu_Kushwaha_PublicRT)
+Must show route → 0.0.0.0/0 → Internet Gateway
+Must show associated public subnets
+
+Private Route Table (Himanshu_Kushwaha_PrivateRT)
+Must show route → 0.0.0.0/0 → NAT Gateway
+Must show associated private subnets
+
+d) Internet Gateway
+Show IGW attached to your VPC:
+
+Himanshu_Kushwaha_IGW
+
+e) NAT Gateway
+Show NAT GW in Available state:
+Himanshu_Kushwaha_NATGW
+Must show Elastic IP assigned
+Must show it is located in Public Subnet 1
